@@ -22,19 +22,20 @@ class ProgressTaskDetail extends StatefulWidget {
 class _ProgressTaskDetailState extends State<ProgressTaskDetail> {
   final _service = TodoServices();
   void delete(BuildContext context, String id) async{
-    _service.deleteTask(id);
-    Message.showMessage(context, "You have removed this task", Commoncolor.green);
     pop(context);
+    _service.deleteTask(id);
+    Message.showMessage(context, "You have removed this task", Commoncolor.green);    
     await Future.delayed(Duration(seconds: 1), () => pop(context));
   }
   void onCompletedTask() async{
-    _service.updateTaskStatus(widget.todo.todoId, "Completed");
-    Message.showMessage(context, "You have completed this task", Commoncolor.green);
     pop(context);
+    _service.updateTaskStatus(widget.todo.todoId, "Completed");
+    Message.showMessage(context, "You have completed this task", Commoncolor.green);    
     await Future.delayed(Duration(seconds: 1), () => pop(context));
   }
   @override
   Widget build(BuildContext context) {
+    bool isExpired = widget.todo.endDate.isBefore(DateTime.now());
     return Scaffold(
       backgroundColor: Commoncolor.black,
       appBar: AppBar(
@@ -90,11 +91,11 @@ class _ProgressTaskDetailState extends State<ProgressTaskDetail> {
                       ),
                     ),
                     Text(
-                      widget.todo.endDate.isBefore(DateTime.now()) 
+                      isExpired
                       ? "(Expired)" 
                       : "(${widget.todo.endDate.difference(DateTime.now()).inDays} days left)",
                       style: TextStyle(
-                        color: widget.todo.endDate.isBefore(DateTime.now()) 
+                        color: isExpired 
                         ? Commoncolor.red 
                         : Commoncolor.white,
                         fontSize: 18.sp,
@@ -132,17 +133,31 @@ class _ProgressTaskDetailState extends State<ProgressTaskDetail> {
               width: (MediaQuery.of(context).size.width * 0.8).w,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Commoncolor.yellow,
+                  // ignore: deprecated_member_use
+                  backgroundColor: isExpired ? Commoncolor.yellow.withOpacity(0.5) : Commoncolor.yellow,
                   foregroundColor: Commoncolor.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(33))
                 ),
                 onPressed: () {
+                  if (isExpired) return;
                   push(context, AddEdit(todo: widget.todo));
                 },
                 child: Text("Edit task", style: TextStyle(fontSize: 18)),
               ),
             ),
-            SizedBox(height: 20),
+            SizedBox(height: 10),
+            Visibility(
+              visible: isExpired,
+              child: Text(
+                "You can't edit this task because it was expired",
+                style: TextStyle(
+                  color: Commoncolor.white,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w700
+                ),
+              ),
+            ),
+            SizedBox(height: 10),
             SizedBox(
               height: 44.h,
               width: (MediaQuery.of(context).size.width * 0.8).w,

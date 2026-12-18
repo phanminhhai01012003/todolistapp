@@ -88,6 +88,24 @@ class TodoServices extends TodoRepo{
     }
   }
 
+  Stream<List<TodoModel>> getAllTask(){
+    try {
+      if (user != null) {
+        return todoCollection
+          .where("userId", isEqualTo: user!.uid)
+          .snapshots()
+          .map((event) => event.docs.map((doc) => TodoModel.fromJson(doc.data())).toList());
+      } else {
+        return Stream.value(box.values
+          .map((e) => TodoModel.fromJson(Map<String, dynamic>.from(e)))
+          .toList());
+      }
+    } catch (e) {
+      print("Error: $e");
+      rethrow;
+    }
+  }
+
   Future<void> syncLocalTaskToFirestore() async{
     try {
       if (user == null) return;

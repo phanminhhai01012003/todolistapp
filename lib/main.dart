@@ -20,6 +20,7 @@ void main() async{
   await Hive.initFlutter(document.path);
   await Hive.openBox("tasks_box");
   await Hive.openBox("app_settings");
+  await Hive.openBox("search_box");
   await NotificationServices.initNotifications();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // ignore: deprecated_member_use

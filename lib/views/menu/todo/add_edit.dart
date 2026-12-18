@@ -263,7 +263,7 @@ class _AddEditState extends State<AddEdit> {
                       isLoading = false;
                     });
                     Message.showMessage(context, widget.todo == null ? "New task has been created" : "Task has been updated", Commoncolor.green);
-                    // scheduleTask(todo);           
+                    scheduleTask(todo);           
                     pop(context);
                   }, 
                   child: isLoading 

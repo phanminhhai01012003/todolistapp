@@ -5,6 +5,7 @@ import 'package:todolistapp/common/commoncolor.dart';
 import 'package:todolistapp/common/routes.dart';
 import 'package:todolistapp/views/menu/home/completed_task.dart';
 import 'package:todolistapp/views/menu/home/progress_task.dart';
+import 'package:todolistapp/views/menu/home/search_task_screen.dart';
 import 'package:todolistapp/views/menu/profile/settings/settings.dart';
 import 'package:todolistapp/views/menu/todo/add_edit.dart';
 
@@ -22,7 +23,7 @@ class _HomePageState extends State<HomePage> {
   bool isGrid = false;
   @override
   Widget build(BuildContext context) {
-    final List<Widget> pages = [
+    List<Widget> pages = [
       ProgressTask(isGrid: isGrid), 
       CompletedTask(isGrid: isGrid)
     ];
@@ -53,14 +54,14 @@ class _HomePageState extends State<HomePage> {
                     Text(
                       "Welcome back, ${currUser == null ? "Guest" : currUser!.displayName}", 
                       style: TextStyle(
-                        fontSize: 16, 
+                        fontSize: 14, 
                         fontWeight: FontWeight.w700
                       ),
                     ),
                     Text(
                       DateFormat('EEEE, dd-MM-yyyy').format(DateTime.now()),
                       style: TextStyle(
-                        fontSize: 16, 
+                        fontSize: 14, 
                         fontWeight: FontWeight.w700
                       ),
                     )
@@ -70,6 +71,12 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           actions: [
+            IconButton(
+              onPressed: () {
+                push(context, SearchTaskScreen());
+              },
+              icon: Icon(Icons.search),
+            ),
             IconButton(
               onPressed: () => push(context, Settings()), 
               icon: Icon(
