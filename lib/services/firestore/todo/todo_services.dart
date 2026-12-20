@@ -68,6 +68,7 @@ class TodoServices extends TodoRepo{
     }
   }
 
+  @override
   Stream<List<TodoModel>> getUserTask(String status){
     try {
       if (user != null) {
@@ -88,6 +89,7 @@ class TodoServices extends TodoRepo{
     }
   }
 
+  @override
   Stream<List<TodoModel>> getAllTask(){
     try {
       if (user != null) {

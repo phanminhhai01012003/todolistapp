@@ -5,4 +5,6 @@ abstract class TodoRepo {
   Future<void> updateTask(TodoModel task);
   Future<void> updateTaskStatus(String id, String status);
   Future<void> deleteTask(String id);
+  Stream<List<TodoModel>> getUserTask(String status);
+  Stream<List<TodoModel>> getAllTask();
 }

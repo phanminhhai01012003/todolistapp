@@ -27,7 +27,7 @@ class _EditUserState extends State<EditUser> {
   final descriptionController = TextEditingController();
   bool isLoading = false;
   File? image;
-  String? imageURL;
+  String imageURL = "";
   @override
   void initState() {
     // TODO: implement initState
@@ -43,7 +43,7 @@ class _EditUserState extends State<EditUser> {
       imageURL = await storage.uploadImage(image!);
       UserModel user = UserModel(
         userId: widget.user!.userId,
-        avatar: imageURL!,
+        avatar: imageURL,
         username: name,
         description: description,
         email: widget.user!.email,
@@ -108,7 +108,7 @@ class _EditUserState extends State<EditUser> {
                 },
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(100),
-                  child: Image.network(imageURL!,
+                  child: Image.network(imageURL,
                     fit: BoxFit.cover,
                     width: 100,
                     height: 100,

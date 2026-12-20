@@ -18,7 +18,7 @@ class StorageServices extends StorageRepo{
   }
 
   @override
-  Future<String?> uploadImage(File image) async{
+  Future<String> uploadImage(File image) async{
     // TODO: implement uploadImage
     try {
       File file = File(image.path);

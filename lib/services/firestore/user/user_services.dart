@@ -40,6 +40,7 @@ class UserServices extends UserRepo{
     }
   }
 
+  @override
   Stream<List<UserModel>> getUser(String id) {
     try {
       return userCollection
